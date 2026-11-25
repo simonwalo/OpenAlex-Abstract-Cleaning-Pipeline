@@ -6,8 +6,8 @@ Code and evaluation metadata for **Flagging Invalid Abstracts and Title–Abstra
 
 The project screens two different metadata-quality problems:
 
-1. **Abstract validity:** identifies clearly non-abstract content with a fine-tuned multilingual mmBERT-base classifier.
-2. **Title–abstract consistency:** ranks pairs with Qwen3-Embedding-4B and applies a separate Qwen3.6 binary mismatch judgment below a configurable similarity threshold.
+1. **Abstract validity:** identifies clearly non-abstract content with a classifier fine-tuned from [mmBERT-base](https://huggingface.co/jhu-clsp/mmBERT-base).
+2. **Title–abstract consistency:** ranks pairs with [Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B) and applies a separate [Qwen3.6-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8) binary mismatch judgment below a configurable similarity threshold.
 
 The outputs are review signals, not calibrated probabilities or definitive claims about publication quality or bibliographic correctness.
 
@@ -56,6 +56,8 @@ python -m pip install -r requirements.txt
 
 GPU inference and Qwen jobs additionally require the environment described in `environment/CLUSTER_ENVIRONMENT.md`. vLLM is intentionally not pinned in the local requirements because its compatible build is GPU- and CUDA-specific.
 
+The public base models used by the study are [Qwen3.6-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8), [Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B), and [mmBERT-base](https://huggingface.co/jhu-clsp/mmBERT-base).
+
 ## Sampling OpenAlex records
 
 Set `OPENALEX_API_KEY` in the process environment, or copy `.env.example` to `.env` and fill it locally:
@@ -84,7 +86,7 @@ python scripts-cluster/01_invalid_abstracts/03_annotate_abstracts_mmbert.py \
 
 ```bash
 python scripts-cluster/02_title_abstract_mismatch/01_measure_20k_distances.py \
-  --model ORG/Qwen3-Embedding-4B \
+  --model Qwen/Qwen3-Embedding-4B \
   --input-file results/validity.parquet \
   --output-file results/similarities.parquet
 ```
@@ -95,7 +97,7 @@ This stage processes valid records by default. It adds `title_abstract_similarit
 
 ```bash
 python scripts-cluster/02_title_abstract_mismatch/02_mismatch_validation_qwen.py \
-  --model ORG/Qwen3.6-35B-A3B-FP8 \
+  --model Qwen/Qwen3.6-35B-A3B-FP8 \
   --input-file results/similarities.parquet \
   --output-file results/mismatches.parquet \
   --similarity-threshold 0.55
@@ -115,7 +117,7 @@ The reported evaluation metrics can be recalculated from the predictions, human 
 
 - Code: MIT (`LICENSE`)
 - Public ID/label/score data: CC0 1.0 (`LICENSE-DATA`)
-- Fine-tuned model: MIT, matching the selected `jhu-clsp/mmBERT-base` model; license, model provenance, and training metadata must accompany the model weights.
+- Fine-tuned model: MIT, matching the selected [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) model; license, model provenance, and training metadata must accompany the model weights.
 - Paper text is not included in this repository.
 
 ## Citation

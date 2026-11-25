@@ -11,7 +11,7 @@
 - [x] Update GitHub, `CITATION.cff`, and the Hugging Face model card so only the arXiv paper is requested as a citation; replace `ARXIV_ID` when assigned.
 - [x] Include the complete GH200 Apptainer definition, pinned requirements, and validation script in `environment/`.
 - [x] Run the CI workflow and inspect `git status --ignored` before the first commit.
-- [ ] include links to qwen3.6, qwen3 embeddings, and mmBERT-base wherever needed.
+- [x] Include links to Qwen3.6, Qwen3 embeddings, and mmBERT-base in the release documentation and model cards.
 - [ ] remove all notes for "planned release" etc. and make repositories public.
 
 ## Completed in this repository copy

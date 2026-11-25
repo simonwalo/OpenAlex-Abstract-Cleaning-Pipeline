@@ -3,7 +3,7 @@
 ## Model
 
 - Release role: binary abstract-validity screening
-- Base model: `jhu-clsp/mmBERT-base`
+- Base model: [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base)
 - Architecture: `ModernBertForSequenceClassification`
 - Maximum sequence length: 8,192 tokens
 - Labels: `0 = INVALID`, `1 = VALID`
@@ -13,7 +13,7 @@ The trained weight file is not stored in GitHub. It is staged privately at [`sim
 
 ## Training
 
-The model was fine-tuned on 18,000 Qwen-generated weak labels with a 2,000-row held-out weak-label validation partition. Qwen3.6-35B-A3B-FP8 applied an inclusive validity definition. Training used weighted cross-entropy, three epochs, batch size four, 16 gradient-accumulation steps, learning rate `4e-5`, and invalid-class F1 for checkpoint selection. The final model was evaluated against independent single-annotator labels.
+The model was fine-tuned on 18,000 Qwen-generated weak labels with a 2,000-row held-out weak-label validation partition. [Qwen3.6-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8) applied an inclusive validity definition. Training used weighted cross-entropy, three epochs, batch size four, 16 gradient-accumulation steps, learning rate `4e-5`, and invalid-class F1 for checkpoint selection. The final model was evaluated against independent single-annotator labels.
 
 ## Intended use
 
@@ -41,7 +41,7 @@ False flags can disproportionately affect short, multilingual, issue-level, edit
 
 ## License and provenance
 
-The fine-tuned release will use the MIT license, matching `jhu-clsp/mmBERT-base` as declared on its model page. The model repository must identify the base model, include the applicable license notice, and record the training data snapshot, code revision, prompt, threshold, and training configuration.
+The fine-tuned release will use the MIT license, matching [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) as declared on its model page. The model repository must identify the base model, include the applicable license notice, and record the training data snapshot, code revision, prompt, threshold, and training configuration.
 
 ## Citation
 

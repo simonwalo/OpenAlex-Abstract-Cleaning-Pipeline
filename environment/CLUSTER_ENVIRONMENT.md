@@ -55,8 +55,8 @@ The Docker base image, Python package versions, and FAISS tag are pinned. APT pa
 
 ## Approximate model memory
 
-- mmBERT-base classifier: GPU practical; tested on the GH200 configuration.
-- Qwen3-Embedding-4B: GPU recommended.
-- Qwen3.6-35B-A3B-FP8: requires a large-memory GPU configuration; the tested run used 96 GB HBM.
+- [mmBERT-base](https://huggingface.co/jhu-clsp/mmBERT-base) classifier: GPU practical; tested on the GH200 configuration.
+- [Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B): GPU recommended.
+- [Qwen3.6-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8): requires a large-memory GPU configuration; the tested run used 96 GB HBM.
 
 Do not assume the reported GH200 timings transfer to another accelerator, driver, CUDA, quantization, or container build.

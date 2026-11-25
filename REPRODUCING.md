@@ -14,6 +14,8 @@ The live OpenAlex catalog can change. Neither retrieving the same released ident
 
 Local sampling and notebook evaluation use `requirements.txt`. GPU jobs were measured with the versions in `environment/CLUSTER_ENVIRONMENT.md`. Qwen and embedding jobs should use a site-supported vLLM container; vLLM wheels are hardware- and CUDA-specific and are therefore not installed by the generic local requirements.
 
+The study uses [Qwen3.6-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8) for weak labeling and mismatch judgments, [Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B) for title–abstract embeddings, and [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) as the abstract-validity classifier's base model.
+
 The complete GH200 Apptainer definition, pinned cluster requirements, and environment validator are included in `environment/`. Build the SIF from the `environment/` directory before setting `SIF_IMAGE` in the cluster commands:
 
 ```bash
