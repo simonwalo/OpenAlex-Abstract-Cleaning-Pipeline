@@ -6,6 +6,10 @@ The released code reproduces the implemented procedure, but an OpenAlex sample c
 
 Titles and abstracts are intentionally not released. Reuse the sampling and screening code with your own OpenAlex access, and use `release-data/` for the published identifier-level outputs.
 
+The repository supports two distinct forms of reproducibility. First, the reported evaluation can be recalculated from the released model predictions, human reference labels, sampling information, and analysis weights without retrieving publication text or running a model. Second, annotation, training, and inference can be rerun on text-bearing input data, but those inputs are not part of the public release.
+
+The live OpenAlex catalog can change. Neither retrieving the same released identifiers nor repeating the original sampling procedure guarantees recovery of the titles and abstracts processed in the study. Rerunning any modeling stage on newly retrieved or newly sampled records is therefore a new application of the screening procedure and need not reproduce the original predictions or evaluation metrics.
+
 ## Software
 
 Local sampling and notebook evaluation use `requirements.txt`. GPU jobs were measured with the versions in `environment/CLUSTER_ENVIRONMENT.md`. Qwen and embedding jobs should use a site-supported vLLM container; vLLM wheels are hardware- and CUDA-specific and are therefore not installed by the generic local requirements.

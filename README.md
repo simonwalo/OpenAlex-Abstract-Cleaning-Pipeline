@@ -109,6 +109,8 @@ The validity classifier and mismatch workflow can be used independently. The pub
 
 See `REPRODUCING.md` for job ordering, hyperparameters, sampling, weak-label generation, evaluation, expected schemas, and the limitations of reproducing a live OpenAlex sample.
 
+The reported evaluation metrics can be recalculated from the predictions, human reference labels, sampling information, and analysis weights in `release-data/` without retrieving titles or abstracts or rerunning the models. Rerunning annotation, training, or inference requires the corresponding publication text. Because OpenAlex is continuously updated, retrieving records with the released identifiers may not recover the original sampled text; using newly retrieved records is a new application of the workflow and need not reproduce the reported predictions or metrics.
+
 ## Licenses
 
 - Code: MIT (`LICENSE`)
