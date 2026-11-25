@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the software and the accompanying paper."
+type: software
+title: "OpenAlex Abstract Cleaning"
+repository-code: "https://github.com/simonwalo/OpenAlex-Abstract-Cleaning-Pipeline"
+abstract: >-
+  A scalable, multilingual screening pipeline for clearly invalid abstracts
+  and title-abstract mismatches in OpenAlex.
+authors:
+  - family-names: Walo
+    given-names: Simon
+    email: simon.walo@gess.ethz.ch
+    orcid: "https://orcid.org/0000-0003-4251-001X"
+    affiliation: "ETH Zürich"
+keywords:
+  - OpenAlex
+  - metadata quality
+  - abstract validity
+  - title-abstract consistency
+  - weak supervision
+license: MIT
+version: 1.0.0
+preferred-citation:
+  type: article
+  title: "Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline"
+  authors:
+    - family-names: Walo
+      given-names: Simon
+      orcid: "https://orcid.org/0000-0003-4251-001X"
+  year: 2026

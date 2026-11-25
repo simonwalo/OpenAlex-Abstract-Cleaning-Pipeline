@@ -1,0 +1,12 @@
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+The public example dataset in release-data/ is dedicated to the public domain
+under the CC0 1.0 Universal dedication:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+This dedication applies to the project-created labels, scores, split
+assignments, and evaluation metadata. OpenAlex remains the authoritative source
+of underlying bibliographic records and may apply its own terms and data
+licensing. The release does not redistribute titles or abstracts.

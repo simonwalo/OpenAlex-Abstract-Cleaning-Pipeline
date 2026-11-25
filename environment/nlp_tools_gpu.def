@@ -1,0 +1,56 @@
+Bootstrap: docker
+From: vllm/vllm-openai@sha256:6ff5ff0ddf3658d2c2d677dac5ca2d4726ce0156b4371166d918181b210bd4bc
+
+%files
+    requirements-cluster.txt /opt/nlp-tools/requirements.txt
+    validate.py /opt/nlp-tools/validate.py
+
+%post
+    set -eu
+    python3 -m pip list --format=freeze > /tmp/nlp-base-constraints.txt
+    python3 -m pip install --no-cache-dir --break-system-packages --no-deps \
+        --constraint /tmp/nlp-base-constraints.txt \
+        --requirement /opt/nlp-tools/requirements.txt
+    rm /tmp/nlp-base-constraints.txt
+
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        git build-essential swig python3-dev \
+        libopenblas-dev libgflags-dev \
+        libcusparse-dev-13-0 libcublas-dev-13-0 libcusolver-dev-13-0 \
+        cuda-nvrtc-dev-13-0 cuda-cudart-dev-13-0 cuda-profiler-api-13-0 \
+        libcurand-dev-13-0
+    python3 -m pip install --no-cache-dir --break-system-packages --no-deps "cmake>=3.24"
+
+    git clone --depth 1 --branch v1.14.1 https://github.com/facebookresearch/faiss.git /tmp/faiss
+    cmake -B /tmp/faiss/build /tmp/faiss \
+        -DFAISS_ENABLE_GPU=ON \
+        -DFAISS_ENABLE_PYTHON=ON \
+        -DCMAKE_CUDA_ARCHITECTURES=90 \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBLA_VENDOR=OpenBLAS \
+        -DFAISS_OPT_LEVEL=generic \
+        -DFAISS_BUILD_BENCHMARKS=OFF \
+        -DFAISS_BUILD_TESTS=OFF
+    make -C /tmp/faiss/build -j"$(nproc)" faiss swigfaiss
+    cd /tmp/faiss/build/faiss/python
+    python3 -m pip install --no-cache-dir --break-system-packages --no-deps .
+    cd /
+    rm -rf /tmp/faiss
+    apt-get clean
+
+%test
+    python3 /opt/nlp-tools/validate.py
+
+%labels
+    BaseImage vllm/vllm-openai:v0.32.0-aarch64
+    Architecture aarch64
+    Description "NLP tools with vLLM for NVIDIA GH200"
+
+%help
+    GH200/ARM64 NLP tools image based on the official vLLM 0.32.0 image.
+    Build from the repository environment directory:
+      cd environment && apptainer build nlp-tools-gpu.sif nlp_tools_gpu.def
+    Run the GPU smoke test on a GPU node with:
+      apptainer exec --nv nlp-tools-gpu.sif python3 /opt/nlp-tools/validate.py --gpu
+    The smoke test does not download a model or test inference.
