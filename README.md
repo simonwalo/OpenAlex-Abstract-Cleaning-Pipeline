@@ -120,7 +120,11 @@ The reported evaluation metrics can be recalculated from the predictions, human 
 
 ## Citation
 
-Use `CITATION.cff`. Add the paper DOI and final repository/model URLs when those records are minted. The included `release-data/` bundle is covered by the repository citation; a separate dataset DOI is not planned.
+Please cite only the accompanying arXiv paper:
+
+Simon Walo. 2026. “Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline.” arXiv. https://arxiv.org/abs/ARXIV_ID
+
+Do not cite the GitHub repository, dataset, or Hugging Face model separately. Replace `ARXIV_ID` with the final identifier when it is assigned. `CITATION.cff` follows this citation policy.
 
 ## Acknowledgements
 

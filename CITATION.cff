@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this project, please cite the software and the accompanying paper."
+message: "Please cite the accompanying arXiv paper, not this repository, model, or dataset separately."
 type: software
 title: "OpenAlex Abstract Cleaning"
 repository-code: "https://github.com/simonwalo/OpenAlex-Abstract-Cleaning-Pipeline"
@@ -28,3 +28,4 @@ preferred-citation:
       given-names: Simon
       orcid: "https://orcid.org/0000-0003-4251-001X"
   year: 2026
+  url: "https://arxiv.org/abs/ARXIV_ID"

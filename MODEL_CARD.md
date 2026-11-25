@@ -42,3 +42,7 @@ False flags can disproportionately affect short, multilingual, issue-level, edit
 ## License and provenance
 
 The fine-tuned release will use the MIT license, matching `jhu-clsp/mmBERT-base` as declared on its model page. The model repository must identify the base model, include the applicable license notice, and record the training data snapshot, code revision, prompt, threshold, and training configuration.
+
+## Citation
+
+Please cite only the accompanying arXiv paper: “Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline,” Simon Walo (2026), https://arxiv.org/abs/ARXIV_ID. Do not cite this model repository separately. Replace `ARXIV_ID` with the final identifier when it is assigned.
