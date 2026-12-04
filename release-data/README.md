@@ -11,3 +11,5 @@ python scripts-local/99_utilities/build_release_data.py
 ```
 
 The generator fails if an export contains a known text-bearing column. Repeating the original annotation, training, or inference stages requires the corresponding titles and abstracts, which are not included. A run on newly retrieved OpenAlex records is a new application because live records may no longer contain the sampled text. See `DATA_CARD.md` for scope, conventions, limitations, and licensing.
+
+`validity_evaluation.csv` intentionally retains the shuffled annotation-workbook row order. Preserve that order when rerunning the fixed-seed bootstrap, because resampling is indexed by row position.

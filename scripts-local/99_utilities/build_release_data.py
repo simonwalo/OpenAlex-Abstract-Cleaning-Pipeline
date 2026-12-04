@@ -177,7 +177,7 @@ def main() -> None:
     write_csv(weak.sort_values("id"), output / "validity_weak_labels.csv")
     write_csv(model.sort_values("id"), output / "validity_model_predictions.csv")
     write_csv(
-        validity_evaluation.sort_values(["evaluation_group", "id"]),
+        validity_evaluation,
         output / "validity_evaluation.csv",
     )
     write_csv(
