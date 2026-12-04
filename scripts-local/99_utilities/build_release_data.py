@@ -3,7 +3,6 @@
 """Create the public ID/label/score dataset from ignored local research data."""
 
 import argparse
-import hashlib
 from pathlib import Path
 import shutil
 
@@ -27,17 +26,6 @@ def write_csv(frame: pd.DataFrame, path: Path) -> None:
     if found:
         raise ValueError(f"Refusing to export text-bearing columns {sorted(found)}")
     frame.to_csv(path, index=False)
-
-
-def write_checksums(output: Path) -> None:
-    lines = []
-    for path in sorted(output.rglob("*")):
-        if not path.is_file() or path.name == "SHA256SUMS.txt":
-            continue
-        relative = path.relative_to(output).as_posix()
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        lines.append(f"{digest}  {relative}")
-    (output / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="ascii")
 
 
 def main() -> None:
@@ -208,7 +196,6 @@ def main() -> None:
     ):
         shutil.copy2(evaluation / filename, summaries / filename)
 
-    write_checksums(output)
     print(f"Created public release data in {output}.")
 
 
