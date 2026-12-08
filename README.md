@@ -1,7 +1,5 @@
 # OpenAlex Abstract Cleaning
 
-Repository: https://github.com/simonwalo/OpenAlex-Abstract-Cleaning-Pipeline
-
 Code and evaluation metadata for [**Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline**](https://arxiv.org/abs/2612.10843) by Simon Walo (arXiv:2612.10843, 2026).
 
 The project screens two different metadata-quality problems:
@@ -75,7 +73,7 @@ The script reserves 300 random evaluation records, 2,000 diagnostic candidates, 
 
 ```bash
 python scripts-cluster/01_invalid_abstracts/03_annotate_abstracts_mmbert.py \
-  --model-path ORG/MODEL \
+  --model-path simonwalo/openalex-invalid-abstract-classifier \
   --input-file records.parquet \
   --output-file results/validity.parquet
 ```
