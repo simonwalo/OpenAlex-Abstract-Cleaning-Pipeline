@@ -9,7 +9,7 @@
 - Labels: `0 = INVALID`, `1 = VALID`
 - Inference threshold: valid when `P(VALID) > 0.5`
 
-The trained weight file is not stored in GitHub. It is staged privately at [`simonwalo/openalex-invalid-abstract-classifier`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier), revision `43cff4265a9ca29e7d08ae903bd1f2d680b10c62`, for release after final validation.
+The trained weight file is not stored in GitHub. It is staged privately at [`simonwalo/openalex-invalid-abstract-classifier`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier), revision `43cff4265a9ca29e7d08ae903bd1f2d680b10c62`. The accompanying paper is [arXiv:2612.10843](https://arxiv.org/abs/2612.10843).
 
 ## Training
 
@@ -45,4 +45,4 @@ The fine-tuned release will use the MIT license, matching [`jhu-clsp/mmBERT-base
 
 ## Citation
 
-Please cite only the accompanying arXiv paper: “Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline,” Simon Walo (2026), https://arxiv.org/abs/ARXIV_ID. Do not cite this model repository separately. Replace `ARXIV_ID` with the final identifier when it is assigned.
+Please cite only the accompanying paper: “Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline,” Simon Walo (2026), arXiv:2612.10843. https://arxiv.org/abs/2612.10843. Do not cite this model repository separately.

@@ -2,7 +2,7 @@
 
 Repository: https://github.com/simonwalo/OpenAlex-Abstract-Cleaning-Pipeline (currently private)
 
-Code and evaluation metadata for **Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline** by Simon Walo.
+Code and evaluation metadata for [**Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline**](https://arxiv.org/abs/2612.10843) by Simon Walo (arXiv:2612.10843, 2026).
 
 The project screens two different metadata-quality problems:
 
@@ -18,7 +18,7 @@ The outputs are review signals, not calibrated probabilities or definitive claim
 - Weighted all-pairs mismatch F1: **0.731**.
 - At a strict similarity cutoff below 0.55, 1,262/18,770 pairs (6.7%) were routed to Qwen while 56/57 human-confirmed Qwen mismatch flags were retained.
 
-See the accompanying paper for methods, uncertainty, and limitations. A paper URL/DOI and publication record will be added when available.
+See the [accompanying arXiv paper](https://arxiv.org/abs/2612.10843) for methods, uncertainty, and limitations. Its arXiv-issued DOI is https://doi.org/10.48550/arXiv.2612.10843.
 
 ## Repository contents
 
@@ -124,9 +124,9 @@ The reported evaluation metrics can be recalculated from the predictions, human 
 
 Please cite only the accompanying arXiv paper:
 
-Simon Walo. 2026. “Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline.” arXiv. https://arxiv.org/abs/ARXIV_ID
+Simon Walo. 2026. “Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline.” arXiv:2612.10843. https://arxiv.org/abs/2612.10843
 
-Do not cite the GitHub repository, dataset, or Hugging Face model separately. Replace `ARXIV_ID` with the final identifier when it is assigned. `CITATION.cff` follows this citation policy.
+Do not cite the GitHub repository, dataset, or Hugging Face model separately. `CITATION.cff` follows this citation policy.
 
 ## Acknowledgements
 

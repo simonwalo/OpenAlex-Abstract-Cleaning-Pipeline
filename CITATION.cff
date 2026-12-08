@@ -28,4 +28,8 @@ preferred-citation:
       given-names: Simon
       orcid: "https://orcid.org/0000-0003-4251-001X"
   year: 2026
-  url: "https://arxiv.org/abs/ARXIV_ID"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.10843"
+  doi: "10.48550/arXiv.2612.10843"
+  url: "https://arxiv.org/abs/2612.10843"
