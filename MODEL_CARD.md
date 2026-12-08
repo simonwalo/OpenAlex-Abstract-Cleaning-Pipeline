@@ -41,7 +41,9 @@ False flags can disproportionately affect short, multilingual, issue-level, edit
 
 ## License and provenance
 
-The fine-tuned release will use the MIT license, matching [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) as declared on its model page. The model repository must identify the base model, include the applicable license notice, and record the training data snapshot, code revision, prompt, threshold, and training configuration.
+The fine-tuned model is released under the MIT license, matching [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base). The Hugging Face repository includes the base model identification, license, and [`training_provenance.json`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier/blob/main/training_provenance.json), which records the weak-label model, sample date and seed, 18,000/2,000 split, training configuration, and inference threshold. The weak-label prompt is in the GitHub [`01_invalid_abstracts_classification_Qwen.py`](scripts-cluster/01_invalid_abstracts/01_invalid_abstracts_classification_Qwen.py) script, alongside the released training and inference code.
+
+The original titles and abstracts are not public. The released identifier-level data, model weights, and evaluation outputs allow the reported results to be checked, but newly downloaded OpenAlex records are a new application of the workflow rather than a byte-for-byte reproduction.
 
 ## Citation
 
