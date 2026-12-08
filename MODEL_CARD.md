@@ -9,7 +9,7 @@
 - Labels: `0 = INVALID`, `1 = VALID`
 - Inference threshold: valid when `P(VALID) > 0.5`
 
-The trained weight file is not stored in GitHub. It is staged privately at [`simonwalo/openalex-invalid-abstract-classifier`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier), revision `43cff4265a9ca29e7d08ae903bd1f2d680b10c62`. The accompanying paper is [arXiv:2612.10843](https://arxiv.org/abs/2612.10843).
+The trained weight file is not stored in GitHub. It is available at [`simonwalo/openalex-invalid-abstract-classifier`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier), and the accompanying paper is [arXiv:2612.10843](https://arxiv.org/abs/2612.10843).
 
 ## Training
 

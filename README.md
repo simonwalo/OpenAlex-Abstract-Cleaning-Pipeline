@@ -1,6 +1,6 @@
 # OpenAlex Abstract Cleaning
 
-Repository: https://github.com/simonwalo/OpenAlex-Abstract-Cleaning-Pipeline (currently private)
+Repository: https://github.com/simonwalo/OpenAlex-Abstract-Cleaning-Pipeline
 
 Code and evaluation metadata for [**Flagging Invalid Abstracts and Title–Abstract Mismatches in OpenAlex: A Scalable and Reproducible Screening Pipeline**](https://arxiv.org/abs/2612.10843) by Simon Walo (arXiv:2612.10843, 2026).
 
@@ -30,7 +30,7 @@ See the [accompanying arXiv paper](https://arxiv.org/abs/2612.10843) for methods
 - `DATA_CARD.md`: public data schema and licensing.
 - `REPRODUCING.md`: exact workflow and reproducibility boundaries.
 
-The original 20,000-record training data, 1.23 GB fine-tuned weights, and raw job logs are intentionally excluded. The public identifier-level release data is included in `release-data/`. The fine-tuned model is staged privately at [`simonwalo/openalex-invalid-abstract-classifier`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier), revision `43cff4265a9ca29e7d08ae903bd1f2d680b10c62`, and will be made public when the release is ready.
+The original 20,000-record training data and raw job logs are intentionally excluded. The public identifier-level release data is included in `release-data/`. The 1.23 GB fine-tuned model is available at [`simonwalo/openalex-invalid-abstract-classifier`](https://huggingface.co/simonwalo/openalex-invalid-abstract-classifier).
 
 ## Input schema
 
